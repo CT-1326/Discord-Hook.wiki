@@ -61,6 +61,7 @@ Ver2.0에선 ioredis를 활용해 *upstash* 외부 플랫폼의 redis에 접근�
 
 코드 리팩토링
 ---
+### 메시지 전송 로그 처리
 ```
     try {
         ...
@@ -70,8 +71,9 @@ Ver2.0에선 ioredis를 활용해 *upstash* 외부 플랫폼의 redis에 접근�
         console.error('From : ', error);
     }
 ```
-메시지 전송별로 try/catch문을 작성해 전송 성공과 실패를 로그로 기록
+try/catch문을 작성해 전송 성공과 실패를 로그로 기록
 
+### 핫딜 알림 최적화
 ```
             const crawlingResult = {};
             const postLength = $().length;
@@ -88,7 +90,7 @@ Ver2.0에선 ioredis를 활용해 *upstash* 외부 플랫폼의 redis에 접근�
                 }
             }
 ```
-핫딜 알림 경우 우선 스크래핑 이후 해당 결과를 객체로 `id-title` 형식으로 저장
+우선 스크래핑 이후 해당 결과를 `id-title` 형식으로 객체 처리
 ```
             await client
                 .on('error', err => console.error('Redis Client Error', err))
@@ -107,7 +109,7 @@ Ver2.0에선 ioredis를 활용해 *upstash* 외부 플랫폼의 redis에 접근�
                 await client.sAdd('hotDealData', Object.keys(crawlingResult));
                 console.log('Successfully hotDealData Setup!');
 ```
-비어 있을 경우 스크래핑 결과인 게시물 id 값들을 set 형식으로 저장
+비어 있을 경우 스크래핑 결과 객체를 set 형식으로 저장
 ```
                 const FilterNewData = Object
                     .keys(crawlingResult)
