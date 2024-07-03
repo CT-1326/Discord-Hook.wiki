@@ -21,7 +21,7 @@ fly.io측도 여러 이슈로 무료화보단 종량제의 요금 플랜을 도�
 
 이번에 나온 종량제 요금 플랜 *pay as you go* 의 Organization을 생성하고 해당 조직 app으로 만들기 위해 `fly deploy` 명령어를 입력
 
-디렉토리에 배포파일 *fly.toml* 이 존재 시 해당 파일 내용 그대로 app 설정이 가능하나 이번에는 종량제 요금의 app으로 변경구축하는만큼 해당 설정으로 내용을 작성하고 redis를 연동해준다.
+디렉토리에 배포파일 *fly.toml* 이 존재 시 해당 파일 내용 그대로 app 설정이 가능하나 이번에는 종량제 요금의 app으로 변경구축하는만큼 해당 설정으로 내용을 작성하고 redis를 연동
 
 ![image](https://github.com/CT-1326/Discord-Hook/assets/33346331/c540001e-c2b2-4e68-94b6-c541f8c88ea4)
 
